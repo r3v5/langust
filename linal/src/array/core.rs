@@ -251,7 +251,43 @@ mod core_array_tests {
     }
 
     #[test]
-    fn iterator_capabilities() {
-        unimplemented!("test main iterator capabilities")
+    fn iterate_mixed_nulls() {
+        let arr: Array<i32> = vec![Some(1), None, Some(3), None, Some(5)].into();
+        let result: Vec<Option<&i32>> = arr.into_iter().collect();
+        assert_eq!(result, vec![Some(&1), None, Some(&3), None, Some(&5)]);
+    }
+
+    #[test]
+    fn iterate_empty_array() {
+        let arr: Array<i32> = Array::new();
+        let result: Vec<Option<&i32>> = arr.into_iter().collect();
+        assert!(result.is_empty());
+    }
+
+    #[test]
+    fn iterate_all_valid() {
+        let arr: Array<i32> = vec![10, 20, 30].into();
+        let result: Vec<Option<&i32>> = arr.into_iter().collect();
+        assert_eq!(result, vec![Some(&10), Some(&20), Some(&30)]);
+    }
+
+    #[test]
+    fn iterate_all_nulls() {
+        let arr: Array<i32> = vec![None, None, None].into();
+        let result: Vec<Option<&i32>> = arr.into_iter().collect();
+        assert_eq!(result, vec![None, None, None]);
+    }
+
+    #[test]
+    fn iterate_filter_valid_values() {
+        let arr: Array<i32> = vec![Some(1), None, Some(3), None, Some(5)].into();
+        let valid: Vec<&i32> = arr.into_iter().flatten().collect();
+        assert_eq!(valid, vec![&1, &3, &5]);
+    }
+
+    #[test]
+    fn iterate_count() {
+        let arr: Array<i32> = vec![Some(1), None, Some(3)].into();
+        assert_eq!(arr.into_iter().count(), 3);
     }
 }
